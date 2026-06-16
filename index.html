@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heads-Up Hold'em RL Bot</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top-bar">
+        <div class="brand">Heads-Up Hold'em</div>
+        <div class="top-stat"><span>Blinds</span><strong>1 / 2</strong></div>
+        <div class="top-stat"><span>Level</span><strong>Static NLH</strong></div>
+        <div class="top-stat"><span id="handNumber">Hand 1</span><strong id="street">Preflop</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="newHand" type="button" title="New hand">New</button>
+          <button class="icon-button" id="resetGame" type="button" title="Reset game">Reset</button>
+        </div>
+      </header>
+
+      <section class="game-shell" aria-label="Heads-up poker table">
+        <section class="play-area">
+        <div class="felt" id="felt">
+          <section class="seat ai-seat" id="aiSeat" aria-label="AI Bot">
+            <div class="seat-main">
+              <div class="avatar">AI</div>
+              <div>
+                <p>AI Bot</p>
+                <strong><span id="aiStack">100</span> bb</strong>
+              </div>
+            </div>
+            <div class="seat-meta">
+              <span class="state-badge" id="aiStatus">Waiting</span>
+              <span class="bet-badge">Bet <b id="aiCommitted">0</b></span>
+              <span class="dealer-chip" id="aiDealer">D</span>
+              <span class="blind-chip" id="aiBlind">BB</span>
+            </div>
+            <div class="cards hole-cards" id="aiCards"></div>
+            <div class="thinking" id="aiThinking"><span></span><span></span><span></span> AI Thinking</div>
+            <div class="bet-pop" id="aiBetPop"></div>
+          </section>
+
+          <section class="table-center" aria-label="Pot and community cards">
+            <div class="pot-display" id="potDisplay">
+              <span>Total Pot</span>
+              <strong><span id="pot">0</span> bb</strong>
+            </div>
+            <div class="last-action" id="lastAction">
+              <strong>New hand starting</strong>
+            </div>
+            <div class="cards board" id="board"></div>
+            <div class="chip-stack" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="street-flash" id="streetFlash"></div>
+          </section>
+
+          <section class="seat human-seat" id="humanSeat" aria-label="You">
+            <div class="seat-main">
+              <div class="avatar human-avatar">You</div>
+              <div>
+                <p>You</p>
+                <strong><span id="humanStack">100</span> bb</strong>
+              </div>
+            </div>
+            <div class="seat-meta">
+              <span class="state-badge" id="humanStatus">Waiting</span>
+              <span class="bet-badge">Bet <b id="humanCommitted">0</b></span>
+              <span class="dealer-chip" id="humanDealer">D</span>
+              <span class="blind-chip" id="humanBlind">SB</span>
+            </div>
+            <div class="cards hole-cards" id="humanCards"></div>
+            <div class="bet-pop" id="humanBetPop"></div>
+          </section>
+        </div>
+        </section>
+
+        <section class="action-panel" id="actionPanel" aria-label="Player actions">
+          <div class="turn-banner" id="turnBanner">Loading Model</div>
+          <div class="action-summary">
+            <div><span>To Call</span><strong><span id="toCall">0</span> bb</strong></div>
+            <div><span>Selected</span><strong id="selectedBet">0 bb</strong></div>
+          </div>
+
+          <div class="primary-actions" id="primaryActions"></div>
+
+          <div class="bet-box" id="betBox">
+            <div class="bet-box-head">
+              <span id="betMode">Bet sizing</span>
+              <strong>Custom</strong>
+            </div>
+            <div class="quick-bets" id="quickBets"></div>
+            <input id="betSlider" class="bet-slider" type="range" min="0" max="0" value="0" step="1" />
+            <button class="confirm-bet" id="confirmBet" type="button">Bet 0</button>
+          </div>
+
+          <details class="mini-info">
+            <summary>Session</summary>
+            <div class="metrics">
+              <div><span>Model</span><strong id="modelStatus">Loading...</strong></div>
+              <div><span>Record</span><strong id="stats">0 hands | You 0 | AI 0 | Showdowns 0</strong></div>
+              <div><span>Equity</span><strong id="equity">0%</strong></div>
+            </div>
+          </details>
+
+          <details class="mini-info history-feed" open>
+            <summary>History</summary>
+            <ol id="eventLog" class="event-log"></ol>
+          </details>
+
+          <details class="mini-info">
+            <summary>AI Mix</summary>
+            <div id="aiProbabilities" class="prob-list"></div>
+          </details>
+
+          <details class="mini-info debug-panel">
+            <summary>Debug</summary>
+            <pre id="debugState" class="debug-state"></pre>
+          </details>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
